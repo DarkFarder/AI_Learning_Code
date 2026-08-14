@@ -1,6 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv, find_dotenv
 import json
+from datetime import datetime
 # ===== 环境初始化 =====
 _ = load_dotenv(find_dotenv())
 client = OpenAI(
@@ -11,8 +12,14 @@ client = OpenAI(
 # =========================================================
 # 1. 底层服务层（只负责网络请求，不关注业务内容）
 # =========================================================
+def log_time():
+    """打印当前时间"""
+    print(datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+
+
 def get_stream_response(messages):
     """只负责发送请求并安全地流式产出数据"""
+    log_time()
     response = client.chat.completions.create(
         model="qwen3.7-max",
         messages=messages,
