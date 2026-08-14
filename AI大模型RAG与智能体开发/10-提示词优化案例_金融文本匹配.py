@@ -1,15 +1,18 @@
 from openai import OpenAI
 from dotenv import load_dotenv, find_dotenv
 import json
-
+from datetime import datetime
 # ===== 环境初始化 =====
 _ = load_dotenv(find_dotenv())
 client = OpenAI(
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
 )
-
+def log_time():
+    """打印当前时间"""
+    print(datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
 def get_stream_response(messages):
+    log_time()
     response = client.chat.completions.create(
         model="qwen3.7-max",
         messages=messages,
